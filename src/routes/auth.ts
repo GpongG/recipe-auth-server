@@ -52,7 +52,7 @@ wechatLoginRouter.post('/wechat-login', async (req: Request, res: Response) => {
     // ==========================================
     const wxUrl = `${WECHAT_API}?appid=${WECHAT_APP_ID}&secret=${WECHAT_APP_SECRET}&js_code=${code}&grant_type=authorization_code`
     const wxResponse = await fetch(wxUrl)
-    const wxData: WeChatSessionResponse = await wxResponse.json()
+    const wxData = (await wxResponse.json()) as WeChatSessionResponse
 
     if (wxData.errcode || !wxData.openid) {
       console.error('微信登录失败:', wxData)
